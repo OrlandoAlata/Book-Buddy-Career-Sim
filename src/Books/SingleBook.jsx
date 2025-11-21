@@ -1,7 +1,14 @@
-const SingleBook = () => {
+import { useParams } from "react-router";
+
+const SingleBook = ({ books }) => {
+  const { id } = useParams();
+  const singleBook = books.find((book) => {
+    return book.id === id * 1;
+  });
+
   return (
     <div>
-      <h2>Single Book</h2>
+      <h2>{singleBook.name}</h2>
     </div>
   );
 };

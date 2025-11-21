@@ -6,7 +6,9 @@ const Books = ({ books }) => {
       {books.map((book) => {
         return (
           <div className="book" key={book.id}>
-            <h1>{book.title}</h1>
+            <a href="#">
+              <h1>{book.title}</h1>
+            </a>
             <p>{book.author}</p>
             <p>Price: {book.description}</p>
             <img src={book.coverimage} />

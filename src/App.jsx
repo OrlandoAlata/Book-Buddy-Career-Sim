@@ -1,7 +1,9 @@
 import Books from "./Books/Books";
 import SingleBook from "./Books/SingleBook";
+import Layout from "./Layout";
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { Routes, Route } from "react-router";
 
 function App() {
   const [books, setBooks] = useState([]);
@@ -21,8 +23,13 @@ function App() {
         <img id="logo-image" src="books.png" />
         Book Library Club
       </h1>
-      <Books books={books} />
-      <SingleBook />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Books books={books} />} />
+          <Route path="/allBooks" element={<Books books={books} />} />
+          <Route path="/allBooks/:id" element={<SingleBook books={books} />} />
+        </Route>
+      </Routes>
     </div>
   );
 }

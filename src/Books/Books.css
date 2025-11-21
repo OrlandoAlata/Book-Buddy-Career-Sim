@@ -1,0 +1,20 @@
+body {
+  background-color: black;
+}
+
+.booksContainter {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.book {
+  margin: 1rem;
+  border: 1px black double;
+  padding: 1rem;
+  justify-content: center;
+}
+
+.book > img {
+  width: 250px;
+  height: 350px;
+}

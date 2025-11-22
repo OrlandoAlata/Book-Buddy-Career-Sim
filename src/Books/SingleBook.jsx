@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useParams, Link } from "react-router";
 
 const SingleBook = ({ books }) => {
   const { id } = useParams();
@@ -6,9 +6,21 @@ const SingleBook = ({ books }) => {
     return book.id === id * 1;
   });
 
+  if (!singleBook) {
+    return <div>Loading...</div>;
+  }
+
   return (
     <div>
-      <h2>{singleBook.name}</h2>
+      <h1>{singleBook.title}</h1>
+      <p>{singleBook.description}</p>
+      <p>{singleBook.author}</p>
+      <p>Price: {singleBook.description}</p>
+      <img src={singleBook.coverimage} />
+      <p>{singleBook.available}</p>
+      <div>
+        <Link to="/allBooks">Back to all Books</Link>
+      </div>
     </div>
   );
 };

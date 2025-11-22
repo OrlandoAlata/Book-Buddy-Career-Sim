@@ -1,4 +1,5 @@
 import "./Books.css";
+import { Link } from "react-router";
 
 const Books = ({ books }) => {
   return (
@@ -6,9 +7,9 @@ const Books = ({ books }) => {
       {books.map((book) => {
         return (
           <div className="book" key={book.id}>
-            <a href="#">
+            <Link to={`/allBooks/${book.id}`}>
               <h1>{book.title}</h1>
-            </a>
+            </Link>
             <p>{book.author}</p>
             <p>Price: {book.description}</p>
             <img src={book.coverimage} />

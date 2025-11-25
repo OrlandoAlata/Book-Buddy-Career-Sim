@@ -11,3 +11,16 @@ body {
 }
 
 /* Add your own custom styles here */
+
+nav {
+  border: 1px black solid;
+  background-color: gray;
+}
+nav > a {
+  margin: 1rem;
+}
+
+#loginForm {
+  display: flex;
+  flex-direction: column;
+}

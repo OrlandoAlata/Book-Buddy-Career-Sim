@@ -18,3 +18,8 @@ body {
   width: 250px;
   height: 350px;
 }
+
+.singleBook > img {
+  width: 250px;
+  height: 350px;
+}

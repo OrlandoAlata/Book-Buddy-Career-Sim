@@ -11,7 +11,7 @@ const Books = ({ books }) => {
               <h1>{book.title}</h1>
             </Link>
             <p>{book.author}</p>
-            <p>Price: {book.description}</p>
+            <p> {book.description}</p>
             <img src={book.coverimage} />
             <p>{book.available}</p>
           </div>

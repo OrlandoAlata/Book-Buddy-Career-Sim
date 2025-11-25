@@ -11,11 +11,11 @@ const SingleBook = ({ books }) => {
   }
 
   return (
-    <div>
+    <div className="singleBook">
       <h1>{singleBook.title}</h1>
       <p>{singleBook.description}</p>
       <p>{singleBook.author}</p>
-      <p>Price: {singleBook.description}</p>
+      <p>{singleBook.description}</p>
       <img src={singleBook.coverimage} />
       <p>{singleBook.available}</p>
       <div>

@@ -12,6 +12,7 @@ import { Routes, Route } from "react-router";
 function App() {
   const [books, setBooks] = useState([]);
   const [user, setUser] = useState({});
+  const [reservations, setReservations] = useState([]);
 
   const authenticate = async () => {
     try {
@@ -30,6 +31,54 @@ function App() {
     }
   };
 
+  const addToRSVP = async (id) => {
+    try {
+      const token = window.localStorage.getItem("token");
+      if (!token) return alert("You must log in to reserve a book!");
+
+      const { data } = await axios.post(
+        "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api/reservations",
+        { bookId: id },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      setReservations((previous) => [...previous, data]);
+
+      alert("Book reserved successfully!");
+    } catch (error) {
+      console.error(error);
+      alert("Failed to reserve the book. Make sure the book is available.");
+    }
+  };
+
+  const checkRSVP = (bookId) => {
+    return reservations.find((rsvp) => {
+      return rsvp.id === bookId;
+    });
+  };
+
+  const returnBook = async (id) => {
+    try {
+      const token = window.localStorage.getItem("token");
+
+      await axios.delete(
+        `https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api/reservations/${id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      setReservations(reservations.filter((reserve) => reserve.id !== id));
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   useEffect(() => {
     const fetchReserves = async () => {
       const token = window.localStorage.getItem("token");
@@ -41,7 +90,7 @@ function App() {
           },
         }
       );
-      console.log(data);
+      setReservations(data);
     };
     if (window.localStorage.getItem("token")) {
       fetchReserves();
@@ -77,7 +126,17 @@ function App() {
       ) : null}
       <Routes>
         <Route element={<Layout user={user} setUser={setUser} />}>
-          <Route index element={<Books books={books} />} />
+          <Route
+            index
+            element={
+              <Books
+                books={books}
+                user={user}
+                addToRSVP={addToRSVP}
+                checkRSVP={checkRSVP}
+              />
+            }
+          />
           <Route path="/allBooks" element={<Books books={books} />} />
           <Route path="/allBooks/:id" element={<SingleBook books={books} />} />
           <Route path="/addBook" element={<AddBookForm />} />
@@ -86,7 +145,16 @@ function App() {
             element={<Login authenticate={authenticate} />}
           />
           <Route path="/register" element={<Register />} />
-          <Route path="/aboutMe" element={<AboutMe user={user} />} />
+          <Route
+            path="/aboutMe"
+            element={
+              <AboutMe
+                user={user}
+                reservations={reservations}
+                returnBook={returnBook}
+              />
+            }
+          />
         </Route>
       </Routes>
     </div>

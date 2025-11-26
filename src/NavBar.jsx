@@ -1,13 +1,28 @@
 import { Link } from "react-router";
 
-const NavBar = () => {
+const NavBar = ({ user, setUser }) => {
+  const logout = () => {
+    window.localStorage.removeItem("token");
+    setUser({});
+  };
   return (
     <nav>
       <Link to="/">Home</Link>
       <Link to="allBooks"> All Books</Link>
       <Link to="addBook">Add a new book</Link>
-      <Link to="/login">Login</Link>
-      <Link to="/register">Register</Link>
+      {user.id ? (
+        <span>
+          <Link to="/aboutMe">About Me</Link>
+          <Link onClick={logout} to="/">
+            Logout{" "}
+          </Link>
+        </span>
+      ) : (
+        <span>
+          <Link to="/login">Login</Link>
+          <Link to="/register">Register</Link>
+        </span>
+      )}
     </nav>
   );
 };

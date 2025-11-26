@@ -21,6 +21,15 @@ nav > a {
 }
 
 #loginForm {
+  margin: 1rem;
   display: flex;
   flex-direction: column;
+  width: 100px;
+}
+
+#registerForm {
+  margin: 1rem;
+  display: flex;
+  flex-direction: column;
+  width: 100px;
 }

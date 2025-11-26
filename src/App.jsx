@@ -2,6 +2,7 @@ import Books from "./Books/Books";
 import SingleBook from "./Books/SingleBook";
 import AddBookForm from "./Books/AddBookForm";
 import Login from "./Auth/Login";
+import Register from "./Auth/Register";
 import Layout from "./Layout";
 import { useEffect, useState } from "react";
 import axios from "axios";
@@ -32,6 +33,7 @@ function App() {
           <Route path="/allBooks/:id" element={<SingleBook books={books} />} />
           <Route path="/addBook" element={<AddBookForm />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
         </Route>
       </Routes>
     </div>

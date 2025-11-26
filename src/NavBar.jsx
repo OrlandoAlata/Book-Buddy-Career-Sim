@@ -7,7 +7,7 @@ const NavBar = () => {
       <Link to="allBooks"> All Books</Link>
       <Link to="addBook">Add a new book</Link>
       <Link to="/login">Login</Link>
-      <Link>Register</Link>
+      <Link to="/register">Register</Link>
     </nav>
   );
 };

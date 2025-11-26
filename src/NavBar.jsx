@@ -10,7 +10,6 @@ const NavBar = ({ user, setUser }) => {
     <nav>
       <Link to="/">Home</Link>
       <Link to="allBooks"> All Books</Link>
-      <Link to="addBook">Add a new book</Link>
       {user.id ? (
         <span>
           <Link to="/aboutMe">About Me</Link>

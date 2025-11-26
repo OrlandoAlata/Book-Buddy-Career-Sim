@@ -9,12 +9,6 @@ const Books = ({ books, user = {}, addToRSVP, checkRSVP }) => {
   };
   return (
     <div>
-      <h3>Search for a book</h3>
-      <form action={searchBooks}>
-        <input type="text" name="search" />
-        <button type="submit">Search</button>
-      </form>
-
       <div className="booksContainer">
         {books.map((book) => {
           return (

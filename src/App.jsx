@@ -12,7 +12,7 @@ import { Routes, Route } from "react-router";
 function App() {
   const [books, setBooks] = useState([]);
   const [user, setUser] = useState({});
-  const [reservations, setReservations] = useState([]);
+  const [reservations, setReservations] = useState([]); //states
 
   const authenticate = async () => {
     try {
@@ -21,7 +21,7 @@ function App() {
         "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api/users/me",
         {
           headers: {
-            Authorization: `Bearer ${token}`, //in the API it states that Authorization header should be a string with the Bearer token
+            Authorization: `Bearer ${token}`, //according to API we will have to use Bearer
           },
         }
       );
@@ -45,13 +45,20 @@ function App() {
           },
         }
       );
+      const reservedBook = books.find((book) => book.id === id); //looking for reserved book in the books array
+      const newReservation = {
+        ...reservedBook,
+        id: data.id,
+      };
 
-      setReservations((previous) => [...previous, data]);
+      setReservations((previous) => [...previous, newReservation]);
 
       alert("Book reserved successfully!");
     } catch (error) {
       console.error(error);
-      alert("Failed to reserve the book. Make sure the book is available.");
+      alert(
+        "Failed to reserve the book. Please make sure the book is available."
+      ); //alert for in case a book is unavailable
     }
   };
 
@@ -139,7 +146,6 @@ function App() {
           />
           <Route path="/allBooks" element={<Books books={books} />} />
           <Route path="/allBooks/:id" element={<SingleBook books={books} />} />
-          <Route path="/addBook" element={<AddBookForm />} />
           <Route
             path="/login"
             element={<Login authenticate={authenticate} />}

@@ -1,6 +1,7 @@
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 
 const NavBar = ({ user, setUser }) => {
+  const navigate = useNavigate();
   const logout = () => {
     window.localStorage.removeItem("token");
     setUser({});

@@ -31,6 +31,24 @@ function App() {
   };
 
   useEffect(() => {
+    const fetchReserves = async () => {
+      const token = window.localStorage.getItem("token");
+      const { data } = await axios.get(
+        "https://fsa-book-buddy-b6e748d1380d.herokuapp.com/api/reservations",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      console.log(data);
+    };
+    if (window.localStorage.getItem("token")) {
+      fetchReserves();
+    }
+  }, [user.id]);
+
+  useEffect(() => {
     if (window.localStorage.getItem("token")) {
       authenticate();
     }
@@ -52,6 +70,11 @@ function App() {
         <img id="logo-image" src="books.png" />
         Book Buddy
       </h1>
+      {user.id ? (
+        <h3>
+          Hey! Welcome back {user.firstname} {user.lastname}
+        </h3>
+      ) : null}
       <Routes>
         <Route element={<Layout user={user} setUser={setUser} />}>
           <Route index element={<Books books={books} />} />
@@ -63,7 +86,7 @@ function App() {
             element={<Login authenticate={authenticate} />}
           />
           <Route path="/register" element={<Register />} />
-          <Route path="/aboutMe" element={<AboutMe />} />
+          <Route path="/aboutMe" element={<AboutMe user={user} />} />
         </Route>
       </Routes>
     </div>

@@ -3,7 +3,11 @@ import { useNavigate } from "react-router";
 
 const Register = () => {
   const navigate = useNavigate();
-  const register = async (formData) => {
+
+  const register = async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.target);
     const firstname = formData.get("firstname");
     const lastname = formData.get("lastname");
     const email = formData.get("email");
@@ -29,22 +33,19 @@ const Register = () => {
   return (
     <div>
       <h2>Register</h2>
-      <form id="registerForm" action={register}>
+      <form id="registerForm" onSubmit={register}>
         <label>
           First Name:
           <input type="text" name="firstname" />
         </label>
-
         <label>
           Last Name:
           <input type="text" name="lastname" />
         </label>
-
         <label>
           Email:
           <input type="email" name="email" />
         </label>
-
         <label>
           Password:
           <input type="password" name="password"></input>
